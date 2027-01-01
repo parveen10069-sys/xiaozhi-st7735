@@ -79,7 +79,7 @@ private:
     void InitializeLcdDisplay() {
         esp_lcd_panel_io_handle_t panel_io = nullptr;
         esp_lcd_panel_handle_t panel = nullptr;
-        // æ¶²æ™¶å±æŽ§åˆ¶IOåˆå§‹åŒ–
+        // Ã¦Â¶Â²Ã¦â„¢Â¶Ã¥Â±ÂÃ¦Å½Â§Ã¥Ë†Â¶IOÃ¥Ë†ÂÃ¥Â§â€¹Ã¥Å’â€“
         ESP_LOGD(TAG, "Install panel IO");
         esp_lcd_panel_io_spi_config_t io_config = {};
         io_config.cs_gpio_num = DISPLAY_CS_PIN;
@@ -91,7 +91,7 @@ private:
         io_config.lcd_param_bits = 8;
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi(SPI3_HOST, &io_config, &panel_io));
 
-        // åˆå§‹åŒ–æ¶²æ™¶å±é©±åŠ¨èŠ¯ç‰‡
+        // Ã¥Ë†ÂÃ¥Â§â€¹Ã¥Å’â€“Ã¦Â¶Â²Ã¦â„¢Â¶Ã¥Â±ÂÃ©Â©Â±Ã¥Å Â¨Ã¨Å Â¯Ã§â€°â€¡
         ESP_LOGD(TAG, "Install LCD driver");
         esp_lcd_panel_dev_config_t panel_config = {};
         panel_config.reset_gpio_num = DISPLAY_RST_PIN;
@@ -111,7 +111,23 @@ private:
         
         esp_lcd_panel_reset(panel);
 
-        esp_lcd_panel_init(panel);
+            esp_lcd_panel_init(panel);
+    // Exact ST7735S INITR_BLACKTAB power & gamma registers (proven working on 1.8" 160x128 TFT)
+    esp_lcd_panel_io_tx_param(panel_io, 0xB1, (uint8_t[]){0x01, 0x2C, 0x2D}, 3);
+    esp_lcd_panel_io_tx_param(panel_io, 0xB2, (uint8_t[]){0x01, 0x2C, 0x2D}, 3);
+    esp_lcd_panel_io_tx_param(panel_io, 0xB3, (uint8_t[]){0x01, 0x2C, 0x2D, 0x01, 0x2C, 0x2D}, 6);
+    esp_lcd_panel_io_tx_param(panel_io, 0xB4, (uint8_t[]){0x07}, 1);
+    esp_lcd_panel_io_tx_param(panel_io, 0xC0, (uint8_t[]){0xA2, 0x02, 0x84}, 3);
+    esp_lcd_panel_io_tx_param(panel_io, 0xC1, (uint8_t[]){0xC5}, 1);
+    esp_lcd_panel_io_tx_param(panel_io, 0xC2, (uint8_t[]){0x0A, 0x00}, 2);
+    esp_lcd_panel_io_tx_param(panel_io, 0xC3, (uint8_t[]){0x8A, 0x2A}, 2);
+    esp_lcd_panel_io_tx_param(panel_io, 0xC4, (uint8_t[]){0x8A, 0xEE}, 2);
+    esp_lcd_panel_io_tx_param(panel_io, 0xC5, (uint8_t[]){0x0E}, 1);
+    esp_lcd_panel_io_tx_param(panel_io, 0x20, NULL, 0); // INVOFF (ST7735 blacktab)
+    esp_lcd_panel_io_tx_param(panel_io, 0x3A, (uint8_t[]){0x05}, 1); // 16-bit RGB565
+    esp_lcd_panel_io_tx_param(panel_io, 0xE0, (uint8_t[]){0x02,0x1c,0x07,0x12,0x37,0x32,0x29,0x2d,0x29,0x25,0x2B,0x39,0x00,0x01,0x03,0x10}, 16);
+    esp_lcd_panel_io_tx_param(panel_io, 0xE1, (uint8_t[]){0x03,0x1d,0x07,0x06,0x2E,0x2C,0x29,0x2D,0x2E,0x2E,0x37,0x3F,0x00,0x00,0x02,0x10}, 16);
+    esp_lcd_panel_io_tx_param(panel_io, 0x29, NULL, 0); // DISPON
         esp_lcd_panel_invert_color(panel, DISPLAY_INVERT_COLOR);
         esp_lcd_panel_swap_xy(panel, DISPLAY_SWAP_XY);
         esp_lcd_panel_mirror(panel, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y);
@@ -133,7 +149,7 @@ private:
         });
     }
 
-    // ç‰©è”ç½‘åˆå§‹åŒ–ï¼Œæ·»åŠ å¯¹ AI å¯è§è®¾å¤‡
+    // Ã§â€°Â©Ã¨Ââ€Ã§Â½â€˜Ã¥Ë†ÂÃ¥Â§â€¹Ã¥Å’â€“Ã¯Â¼Å’Ã¦Â·Â»Ã¥Å Â Ã¥Â¯Â¹ AI Ã¥ÂÂ¯Ã¨Â§ÂÃ¨Â®Â¾Ã¥Â¤â€¡
     void InitializeTools() {
         static LampController lamp(LAMP_GPIO);
     }
