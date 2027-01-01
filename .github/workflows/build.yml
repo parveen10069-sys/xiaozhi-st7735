@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build ST7735 Firmware
         run: |
+          . $IDF_PATH/export.sh
           idf.py set-target esp32s3
           echo "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_LCD=y" >> sdkconfig.defaults
           rm -f sdkconfig
