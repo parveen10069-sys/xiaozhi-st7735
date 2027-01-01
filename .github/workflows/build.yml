@@ -10,12 +10,9 @@ jobs:
       - name: Build ST7735 Firmware
         run: |
           . $IDF_PATH/export.sh
-          idf.py set-target esp32s3
-          echo "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_LCD=y" >> sdkconfig.defaults
-          rm -f sdkconfig
-          idf.py build
-          esptool.py --chip esp32s3 merge_bin -o build/merged-binary.bin @build/flash_args
+          # Official XiaoZhi release script sets all CONFIG variables properly
+          python3 scripts/release.py bread-compact-wifi-lcd
       - uses: actions/upload-artifact@v4
         with:
           name: xiaozhi-st7735-firmware
-          path: build/merged-binary.bin
+          path: releases/v*-bread-compact-wifi-lcd.zip
