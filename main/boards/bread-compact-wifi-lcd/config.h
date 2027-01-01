@@ -6,7 +6,7 @@
 #define AUDIO_INPUT_SAMPLE_RATE  16000
 #define AUDIO_OUTPUT_SAMPLE_RATE 24000
 
-// å¦‚æžœä½¿ç”¨ Duplex I2S æ¨¡å¼ï¼Œè¯·æ³¨é‡Šä¸‹é¢ä¸€è¡Œ
+// Ã¥Â¦â€šÃ¦Å¾Å“Ã¤Â½Â¿Ã§â€Â¨ Duplex I2S Ã¦Â¨Â¡Ã¥Â¼ÂÃ¯Â¼Å’Ã¨Â¯Â·Ã¦Â³Â¨Ã©â€¡Å Ã¤Â¸â€¹Ã©ÂÂ¢Ã¤Â¸â‚¬Ã¨Â¡Å’
 #define AUDIO_I2S_METHOD_SIMPLEX
 
 #ifdef AUDIO_I2S_METHOD_SIMPLEX
@@ -36,8 +36,8 @@
 
 
 #define DISPLAY_BACKLIGHT_PIN GPIO_NUM_42
-#define DISPLAY_MOSI_PIN      GPIO_NUM_47
-#define DISPLAY_CLK_PIN       GPIO_NUM_21
+#define DISPLAY_MOSI_PIN      GPIO_NUM_21
+#define DISPLAY_CLK_PIN       GPIO_NUM_47
 #define DISPLAY_DC_PIN        GPIO_NUM_40
 #define DISPLAY_RST_PIN       GPIO_NUM_45
 #define DISPLAY_CS_PIN        GPIO_NUM_41
