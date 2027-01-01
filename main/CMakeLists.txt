@@ -1223,7 +1223,7 @@ if(CONFIG_BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD)
         sdmmc
     )
 endif()
-# ä¹å· ESP32-S3 æ¿è½½ TF å¡èµ° SDMMC 1-bit æ¨¡å¼
+# Ã¤Â¹ÂÃ¥Â·Â ESP32-S3 Ã¦ÂÂ¿Ã¨Â½Â½ TF Ã¥ÂÂ¡Ã¨ÂµÂ° SDMMC 1-bit Ã¦Â¨Â¡Ã¥Â¼Â
 if(CONFIG_BOARD_TYPE_JIUCHUAN)
     list(APPEND MAIN_PRIV_REQUIRES_EXTRA
         esp_driver_sdmmc
@@ -1391,7 +1391,7 @@ endif()
 
 if(CONFIG_BOARD_TYPE_ESP_HI)
 # Pin AAF assets to a fixed image_player commit so builds stay reproducible.
-# Only pack AAF files referenced by emoji_display.cc â€” the full test_8bit set
+# Only pack AAF files referenced by emoji_display.cc Ã¢â‚¬â€ the full test_8bit set
 # plus wakenet models overflows the 1MB assets partition on the 4MB ESP-HI
 # flash map (see #2228).
 set(URL "https://github.com/espressif2022/image_player/raw/d61e0ccb1d7b0a2a214d0c90f5451fd683f41682/test_apps/test_8bit")
@@ -1693,4 +1693,4 @@ else()
     message(STATUS "Assets partition not found, using v1 partition table")
 endif()
 
-target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=frame-larger-than)
+target_compile_options(${COMPONENT_LIB} PRIVATE -Wframe-larger-than=8192)
