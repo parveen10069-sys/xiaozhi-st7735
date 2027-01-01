@@ -10,9 +10,10 @@ jobs:
       - name: Build ST7735 Firmware
         run: |
           . $IDF_PATH/export.sh
-          # Official XiaoZhi release script sets all CONFIG variables properly
-          python3 scripts/release.py bread-compact-wifi-lcd
+          export CONFIG=1
+          python3 scripts/build.py bread-compact-wifi-lcd
+          esptool.py --chip esp32s3 merge_bin -o build/merged-binary.bin @build/flash_args
       - uses: actions/upload-artifact@v4
         with:
           name: xiaozhi-st7735-firmware
-          path: releases/v*-bread-compact-wifi-lcd.zip
+          path: build/merged-binary.bin
