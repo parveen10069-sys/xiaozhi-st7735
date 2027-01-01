@@ -1,10 +1,10 @@
-﻿name: Build XiaoZhi ST7735
+name: Build XiaoZhi ST7735
 on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:v5.4.1
+      image: espressif/idf:release-v6.1
     steps:
       - uses: actions/checkout@v4
       - name: Build ST7735 Firmware
